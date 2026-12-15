@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plants quiz review</title>
+<meta name="claude:search" content="A colourful study app for a Grade 3 science quiz about plants. A child reads short lessons on what plants need, plant parts, the life cycle, energy from the Sun, how seeds travel, and how plants, animals and people help each other, then practises with multiple-choice questions, spelling blanks, written answers and put-in-order puzzles. It looks like a garden, with a labelled plant drawing, big friendly buttons and a star counter. Also called a science review game, flashcard quiz or test prep.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f2117);--ink:light-dark(#17271c,#eaf5ec);--soft:light-dark(#46594b,#b6c9bb);--card:light-dark(#eef7ec,#17301f);--line:light-dark(#cfe3cc,#2c4c35);--band:light-dark(#2e8b47,#1b5a2e);--leaf:light-dark(#21703a,#7ad795);--sun:#ffc928;--soil:#7a4b26;--good:light-dark(#dcf4e3,#173f25);--goodi:light-dark(#14693a,#86e3a6);--bad:light-dark(#fde3e3,#4a1e1e);--badi:light-dark(#b02a2a,#ffa3a3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.btn,.tab,.opt,.chip,.f{font-family:Fredoka,Nunito,system-ui,sans-serif}
+h2{font-size:clamp(28px,5vw,40px);line-height:1.05;margin:0 0 10px;color:var(--leaf);font-weight:600}
+h3{font-size:22px;line-height:1.2;margin:0 0 8px;font-weight:600}
+p{margin:0 0 12px}.wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:14px;background:var(--sun);color:#1d1a10;font-size:18px;font-weight:600;padding:12px 20px;min-height:48px;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.btn:focus-visible,.opt:focus-visible,.tab:focus-visible,.chip:focus-visible,textarea:focus-visible,input:focus-visible,.spk:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.spk{border:0;background:var(--card);color:var(--leaf);width:44px;height:44px;border-radius:50%;cursor:pointer;display:inline-grid;place-items:center;vertical-align:middle;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--band);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center;padding-top:28px;padding-bottom:0}
+.hero h1{font-size:clamp(36px,7vw,52px);line-height:1.05;margin:0 0 12px;font-weight:600}
+.hero p{font-size:18px;max-width:30em}
+.hero .date{display:inline-block;background:var(--sun);color:#1d1a10;border-radius:999px;padding:4px 14px;font-weight:700;margin-bottom:14px}
+.hero .go{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 24px}
+.hero .go .ghost{color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6)}
+.hero svg{width:100%;max-width:440px;display:block;margin:0 auto;color:#fff}
+@media(max-width:700px){.hero .wrap{grid-template-columns:1fr}.hero svg{max-width:330px}.hero .go{margin-bottom:6px}}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <span class="date f">Quiz: Thursday, December 17</span>
+      <h1>Let's learn about plants!</h1>
+      <p>Read each lesson first. Then practise with quizzes, spelling, writing and puzzles. Every right answer earns a star.</p>
+      <div class="go">
+        <a class="btn" href="#learn">Start learning</a>
+        <a class="btn ghost" href="#quiz">Take a quiz</a>
+      </div>
+    </div>
+    <svg viewBox="0 0 420 380" role="img" aria-label="A plant with its parts labelled: flower, leaf, stem and roots">
+      <g stroke="#ffc928" stroke-width="5" stroke-linecap="round"><line x1="60" y1="14" x2="60" y2="24"/><line x1="60" y1="96" x2="60" y2="106"/><line x1="14" y1="60" x2="24" y2="60"/><line x1="96" y1="60" x2="106" y2="60"/><line x1="27" y1="27" x2="34" y2="34"/><line x1="86" y1="86" x2="93" y2="93"/><line x1="27" y1="93" x2="34" y2="86"/><line x1="86" y1="34" x2="93" y2="27"/></g>
+      <circle cx="60" cy="60" r="28" fill="#ffc928"/>
+      <path d="M0 262 Q210 236 420 262 V380 H0Z" fill="#7a4b26"/>
+      <g stroke="#f2d3a6" stroke-width="5" stroke-linecap="round" fill="none"><path d="M210 252 L205 300 L188 345"/><path d="M205 300 L228 338"/><path d="M209 262 L172 292 L150 302"/><path d="M210 264 L250 292 L276 300"/><path d="M190 330 L170 344"/></g>
+      <path d="M210 254 C205 200 216 150 210 100" stroke="#4fc36b" stroke-width="11" fill="none" stroke-linecap="round"/>
+      <path d="M208 196 C172 164 132 172 118 194 C150 212 186 212 208 196Z" fill="#6bd486"/>
+      <path d="M212 152 C248 120 290 128 304 150 C274 170 238 170 212 152Z" fill="#6bd486"/>
+      <g fill="#ff7aa0"><circle cx="210" cy="62" r="18"/><circle cx="231" cy="76" r="18"/><circle cx="224" cy="100" r="18"/><circle cx="196" cy="100" r="18"/><circle cx="189" cy="76" r="18"/></g>
+      <circle cx="210" cy="84" r="13" fill="#ffc928"/>
+      <g font-family="Fredoka, sans-serif" font-size="24" font-weight="600" fill="currentColor">
+        <line x1="240" y1="64" x2="272" y2="52" stroke="currentColor" stroke-width="2.5"/><text x="278" y="58">Flower</text>
+        <line x1="116" y1="194" x2="92" y2="194" stroke="currentColor" stroke-width="2.5"/><text x="86" y="202" text-anchor="end">Leaf</text>
+        <line x1="217" y1="222" x2="250" y2="222" stroke="currentColor" stroke-width="2.5"/><text x="256" y="230">Stem</text>
+        <line x1="262" y1="318" x2="296" y2="318" stroke="#fff" stroke-width="2.5"/><text x="302" y="326" fill="#fff">Roots</text>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:8px;padding-top:8px;padding-bottom:8px}
+nav .scroll{display:flex;gap:6px;flex:1;overflow-x:auto;scrollbar-width:none}
+.tab{flex:none;text-decoration:none;color:var(--ink);font-size:17px;font-weight:600;padding:10px 14px;border-radius:12px;min-height:44px;display:inline-flex;align-items:center}
+.tab[aria-current=page]{background:var(--sun);color:#1d1a10}
+.stars{flex:none;display:flex;align-items:center;gap:4px;font-family:Fredoka,sans-serif;font-weight:600;font-size:18px}
+</style>
+<nav aria-label="Sections">
+  <div class="wrap">
+    <div class="scroll">
+      <a class="tab" href="#learn">Learn</a>
+      <a class="tab" href="#quiz">Quiz</a>
+      <a class="tab" href="#words">Spell it</a>
+      <a class="tab" href="#write">Write it</a>
+      <a class="tab" href="#order">Put in order</a>
+    </div>
+    <div class="stars" title="Stars earned today"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z" fill="#ffc928"/></svg><span id="stars">0</span></div>
+  </div>
+</nav>
+
+<style>
+main{padding:26px 0 60px}
+.view[hidden]{display:none}
+.lesson{border-top:2px solid var(--line);padding:28px 0}
+.lesson:first-of-type{border-top:0;padding-top:4px}
+.lhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.lhead h2{margin:0;flex:1}
+.lead{font-size:19px;color:var(--soft)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px;margin:14px 0}
+.tile{background:var(--card);border-radius:16px;padding:14px;display:flex;gap:12px;align-items:flex-start}
+.tile svg{flex:none;width:48px;height:48px}
+.tile b{font-family:Fredoka,sans-serif;font-size:20px;font-weight:600;display:block}
+.remember{background:var(--sun);color:#1d1a10;border-radius:16px;padding:14px 16px;margin:14px 0}
+.remember b{font-family:Fredoka,sans-serif;font-size:19px}
+.remember ul{margin:6px 0 0;padding-left:20px}
+.rows{display:grid;gap:10px;margin:14px 0}
+.row{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:center;background:var(--card);border-radius:14px;padding:12px 14px}
+.row b{font-family:Fredoka,sans-serif;font-size:21px;font-weight:600;color:var(--leaf)}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:14px 0}
+.step{background:var(--card);border-radius:16px;padding:12px;text-align:center}
+.step svg{width:72px;height:72px}
+.step b{display:block;font-family:Fredoka,sans-serif;font-size:19px;font-weight:600;color:var(--leaf)}
+.step span{font-size:15px;display:block}
+@media(max-width:760px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.step:last-child{grid-column:1/-1}}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0}
+.chain span{background:var(--card);border-radius:999px;padding:8px 14px;font-weight:700}
+.chain span:first-child{background:var(--sun);color:#1d1a10}
+.chain i{font-style:normal;color:var(--leaf);font-weight:700;font-size:20px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin:14px 0}
+.col{background:var(--card);border-radius:16px;padding:16px}
+.col ul{margin:6px 0 0;padding-left:20px}
+.col li{margin-bottom:6px}
+.practice{margin-top:8px}
+</style>
+<main class="wrap">
+<section class="view" id="v-learn">
+
+  <article class="lesson" id="l-needs">
+    <div class="lhead"><h2>What plants need</h2><button class="spk" data-read="l-needs" aria-label="Read this lesson aloud"></button></div>
+    <div class="body">
+      <p class="lead">Plants are living things. To stay alive and grow, a plant needs five things.</p>
+      <div class="tiles">
+        <div class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><g stroke="#e0a800" stroke-width="3" stroke-linecap="round"><line x1="24" y1="3" x2="24" y2="9"/><line x1="24" y1="39" x2="24" y2="45"/><line x1="3" y1="24" x2="9" y2="24"/><line x1="39" y1="24" x2="45" y2="24"/><line x1="9" y1="9" x2="13" y2="13"/><line x1="35" y1="35" x2="39" y2="39"/><line x1="9" y1="39" x2="13" y2="35"/><line x1="35" y1="13" x2="39" y2="9"/></g><circle cx="24" cy="24" r="10" fill="#ffc928"/></svg><div><b>Light</b>Sunlight gives plants energy. Some plants like bright sun. Some can grow in the shade.</div></div>
+        <div class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4C33 18 38 25 38 31a14 14 0 0 1-28 0c0-6 5-13 14-27z" fill="#3b9ae1"/></svg><div><b>Water</b>Rain waters plants outside. Plants inside the house need us to water them.</div></div>
+        <div class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="#6fa8d6" stroke-width="4" stroke-linecap="round"><path d="M4 18h26a6 6 0 1 0-6-6"/><path d="M4 28h32a6 6 0 1 1-6 6"/><path d="M4 38h14"/></g></svg><div><b>Air</b>Leaves and roots take in air. Plants use the <strong>carbon dioxide</strong> in air to make food.</div></div>
+        <div class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 40c4-14 36-14 40 0z" fill="#7a4b26"/><g fill="#e9c48f"><circle cx="16" cy="34" r="2.5"/><circle cx="26" cy="31" r="2.5"/><circle cx="33" cy="36" r="2.5"/></g><path d="M24 30V14" stroke="#2e8b47" stroke-width="3"/><path d="M24 18c-8-6-12-2-12 0 4 3 8 3 12 0zM24 16c6-6 11-3 11-1-3 3-7 3-11 1z" fill="#4fc36b"/></svg><div><b>Nutrients</b>Nutrients are like vitamins for plants. They come from the <strong>soil</strong>. Roots soak them up.</div></div>
+        <div class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><g stroke="#2e8b47" stroke-width="4" stroke-linecap="round" fill="none"><path d="M6 24h36M6 24l7-7M6 24l7 7M42 24l-7-7M42 24l-7 7"/></g></svg><div><b>Space</b>Roots need room to spread out. If plants are too crowded, they don't get enough light, water or nutrients.</div></div>
+        <div class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="20" y="4" width="8" height="28" rx="4" fill="none" stroke="#d9534f" stroke-width="3"/><circle cx="24" cy="36" r="8" fill="#d9534f"/><rect x="22.5" y="14" width="3" height="20" fill="#d9534f"/></svg><div><b>Warmth (bonus)</b>Plants need warmth too. Garden plants don't grow in winter because it is too cold.</div></div>
+      </div>
+      <p>On farms, plants are planted in <strong>rows</strong> with space in between. That way each plant has room for its roots and gets enough light.</p>
+      <div class="remember"><b>Remember:</b> Light, Water, Air, Nutrients, Space.<br>Memory trick: <strong>L</strong>azy <strong>W</strong>orms <strong>A</strong>lways <strong>N</strong>eed <strong>S</strong>pace!</div>
+    </div>
+    <button class="btn ghost practice" data-practice="needs">Practise this topic</button>
+  </article>
+
+  <article class="lesson" id="l-parts">
+    <div class="lhead"><h2>Parts of a plant</h2><button class="spk" data-read="l-parts" aria-label="Read this lesson aloud"></button></div>
+    <div class="body">
+      <p class="lead">A plant has four main parts. Each part has a job. Look at the big plant picture at the top of the page.</p>
+      <div class="rows">
+        <div class="row"><b>Roots</b><div>Roots grow in the soil. They <strong>soak up water and nutrients</strong>. They also <strong>hold the plant in place</strong>, so the wind does not blow it away.</div></div>
+        <div class="row"><b>Stem</b><div>The stem <strong>carries water and nutrients</strong> from the roots to the rest of the plant. It also <strong>holds the plant up</strong>.</div></div>
+        <div class="row"><b>Leaf</b><div>Leaves <strong>make food</strong> for the plant. Sunlight gives the leaves energy to make the food.</div></div>
+        <div class="row"><b>Flower</b><div>Flowers <strong>grow fruit and seeds</strong>, so new plants can grow. Seeds are usually inside the fruit. A strawberry has tiny seeds on the outside!</div></div>
+      </div>
+      <div class="remember"><b>Remember from the bottom up:</b> roots, stem, leaf, flower.</div>
+    </div>
+    <button class="btn ghost practice" data-practice="parts">Practise this topic</button>
+  </article>
+
+  <article class="lesson" id="l-cycle">
+    <div class="lhead"><h2>Life cycle of a plant</h2><button class="spk" data-read="l-cycle" aria-label="Read this lesson aloud"></button></div>
+    <div class="body">
+      <p class="lead">A life cycle is how a living thing is born, grows, makes new life, and starts again.</p>
+      <div class="steps">
+        <div class="step"><svg viewBox="0 0 80 80" aria-hidden="true"><rect y="60" width="80" height="20" rx="4" fill="#7a4b26"/><ellipse cx="40" cy="52" rx="11" ry="7" fill="#b07a3c"/></svg><b>1. Seed</b><span>The seed gets water. A tiny plant pushes out.</span></div>
+        <div class="step"><svg viewBox="0 0 80 80" aria-hidden="true"><rect y="60" width="80" height="20" rx="4" fill="#7a4b26"/><path d="M40 64V44" stroke="#4fc36b" stroke-width="4" stroke-linecap="round"/><path d="M40 64l-3 12M40 66l5 8" stroke="#f2d3a6" stroke-width="3" stroke-linecap="round"/><ellipse cx="40" cy="64" rx="7" ry="4" fill="#b07a3c"/></svg><b>2. Sprout</b><span>A root grows down. The stem grows up out of the soil.</span></div>
+        <div class="step"><svg viewBox="0 0 80 80" aria-hidden="true"><rect y="60" width="80" height="20" rx="4" fill="#7a4b26"/><path d="M40 62V30" stroke="#4fc36b" stroke-width="4" stroke-linecap="round"/><path d="M40 40c-10-8-18-4-18 0 6 4 12 4 18 0zM40 36c10-8 18-4 18 0-6 4-12 4-18 0z" fill="#6bd486"/></svg><b>3. Seedling</b><span>The stem grows taller and leaves appear.</span></div>
+        <div class="step"><svg viewBox="0 0 80 80" aria-hidden="true"><rect y="60" width="80" height="20" rx="4" fill="#7a4b26"/><path d="M40 62V20" stroke="#4fc36b" stroke-width="4" stroke-linecap="round"/><path d="M40 50c-12-8-20-4-20 0 7 4 14 4 20 0zM40 38c12-8 20-4 20 0-7 4-14 4-20 0z" fill="#6bd486"/><g fill="#ff7aa0"><circle cx="40" cy="10" r="6"/><circle cx="48" cy="16" r="6"/><circle cx="32" cy="16" r="6"/><circle cx="44" cy="24" r="6"/><circle cx="36" cy="24" r="6"/></g><circle cx="40" cy="17" r="5" fill="#ffc928"/></svg><b>4. Adult plant</b><span>The plant grows bigger. Now it can grow flowers.</span></div>
+        <div class="step"><svg viewBox="0 0 80 80" aria-hidden="true"><path d="M40 14c2-6 8-8 12-6-4 2-8 4-12 6z" fill="#4fc36b"/><circle cx="40" cy="40" r="24" fill="#f06a4a"/><g fill="#3a2414"><ellipse cx="32" cy="36" rx="3" ry="4.5"/><ellipse cx="44" cy="32" rx="3" ry="4.5"/><ellipse cx="38" cy="48" rx="3" ry="4.5"/><ellipse cx="50" cy="44" rx="3" ry="4.5"/></g></svg><b>5. New seeds</b><span>Each flower turns into a fruit with seeds inside. The seeds get buried and the cycle starts over!</span></div>
+      </div>
+      <p>The fruit falls on the ground and rots away, but the seeds do not rot.</p>
+      <div class="cols">
+        <div class="col"><h3>Seed fact 1</h3>A seed always grows into the <strong>same kind of plant</strong> that made it. A seed from an orange only grows into an orange tree.</div>
+        <div class="col"><h3>Seed fact 2</h3>One plant makes <strong>many seeds</strong>, because some seeds won't grow. A seed might land on <strong>rocky ground</strong>, or in a <strong>dry place</strong> without enough water.</div>
+      </div>
+      <div class="remember"><b>Remember the order:</b> seed → sprout → seedling → adult plant with flowers → flowers make new seeds.</div>
+    </div>
+    <button class="btn ghost practice" data-practice="cycle">Practise this topic</button>
+  </article>
+
+  <article class="lesson" id="l-energy">
+    <div class="lhead"><h2>How plants get energy</h2><button class="spk" data-read="l-energy" aria-label="Read this lesson aloud"></button></div>
+    <div class="body">
+      <p class="lead">Plants get their energy from the <strong>Sun</strong>. They use the energy in sunlight to <strong>make their own food</strong>. The food gives the plant energy to grow.</p>
+      <p>People and animals <strong>cannot</strong> get energy from sunlight. Instead, we <strong>eat plants</strong>, or we eat animals that ate plants.</p>
+      <h3>Follow the energy</h3>
+      <div class="chain"><span>Sunlight</span><i>→</i><span>Grass</span><i>→</i><span>Cow</span><i>→</i><span>Person eating beef</span></div>
+      <p>A hawk eats snakes. Snakes don't eat plants, but they eat small animals that do.</p>
+      <div class="chain"><span>Sunlight</span><i>→</i><span>Plants</span><i>→</i><span>Small animal</span><i>→</i><span>Snake</span><i>→</i><span>Hawk</span></div>
+      <div class="remember"><b>Remember:</b> All energy starts as <strong>sunlight</strong>!</div>
+    </div>
+    <button class="btn ghost practice" data-practice="energy">Practise this topic</button>
+  </article>
+
+  <article class="lesson" id="l-seeds">
+    <div class="lhead"><h2>How seeds travel</h2><button class="spk" data-read="l-seeds" aria-label="Read this lesson aloud"></button></div>
+    <div class="body">
+      <p class="lead">Seeds move away from the <strong>parent plant</strong> (the plant that made them). This is called <strong>seed dispersal</strong>.</p>
+      <p><strong>Why travel?</strong> If every seed fell right under its parent, the plants would be too crowded. They would have to share sunlight, water, nutrients and space.</p>
+      <div class="cols">
+        <div class="col"><h3>Wind</h3><ul><li>Light, fluffy seeds like <strong>dandelion</strong> and milkweed float on the breeze.</li><li><strong>Maple</strong> seeds have wings and spin like helicopters.</li></ul></div>
+        <div class="col"><h3>Water</h3><ul><li>Some seeds <strong>float</strong> down rivers or across the ocean.</li><li>A <strong>coconut</strong> can float for weeks before it lands on a beach.</li></ul></div>
+        <div class="col"><h3>Animals</h3><ul><li><strong>Squirrels</strong> bury acorns and nuts, then forget them. The seeds grow into trees.</li><li>Animals <strong>eat berries</strong> and the seeds come out in their droppings somewhere new.</li><li>Sticky, prickly seeds called <strong>burrs</strong> stick to animal fur.</li></ul></div>
+      </div>
+      <p>Bonus: some seed pods, like jewelweed, <strong>burst open</strong> and shoot their seeds out.</p>
+      <div class="remember"><b>Remember the 3 ways:</b> wind, water, animals.</div>
+    </div>
+    <button class="btn ghost practice" data-practice="seeds">Practise this topic</button>
+  </article>
+
+  <article class="lesson" id="l-help">
+    <div class="lhead"><h2>Helping each other</h2><button class="spk" data-read="l-help" aria-label="Read this lesson aloud"></button></div>
+    <div class="body">
+      <p class="lead">Plants, animals and people all help each other.</p>
+      <div class="cols">
+        <div class="col"><h3>Plants help animals</h3><ul><li>Plants give animals <strong>food</strong>, which gives them energy.</li><li>Plants put <strong>oxygen</strong> into the air. Animals breathe it in.</li></ul></div>
+        <div class="col"><h3>Animals help plants</h3><ul><li>Animals breathe out <strong>carbon dioxide</strong>. Plants use it to make food.</li><li>Animal <strong>manure</strong> (poop) is a <strong>fertilizer</strong> that helps plants grow.</li><li>Animals eat fruit and drop the <strong>seeds</strong> in new places.</li></ul></div>
+        <div class="col"><h3>Plants help people</h3><ul><li>We get <strong>energy</strong> from eating plants (and animals that eat plants).</li><li>We breathe the <strong>oxygen</strong> plants make.</li><li><strong>Cotton</strong> makes clothes. Many <strong>medicines</strong> come from plants. Trees give <strong>wood</strong> for paper, furniture and houses.</li></ul></div>
+        <div class="col"><h3>People help plants</h3><ul><li>We <strong>water</strong> indoor plants and gardens when there isn't enough rain.</li><li>We plant seeds and give plants enough <strong>space</strong> and light, like farmers planting in rows.</li></ul></div>
+      </div>
+      <div class="remember"><b>Remember the air swap:</b> animals breathe out carbon dioxide for plants, plants give off oxygen for animals and people.</div>
+    </div>
+    <button class="btn ghost practice" data-practice="help">Practise this topic</button>
+  </article>
+
+  <div class="remember" style="text-align:center"><b>Finished reading?</b> Great job! Now try the <a href="#quiz">Quiz</a>.</div>
+</section>
+
+<style>
+.panel{max-width:760px}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px}
+.chip{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 16px;font-size:17px;font-weight:600;min-height:44px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#1d1a10}
+.prog{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:700;color:var(--soft);margin-bottom:6px}
+.prog .tag{font-family:Fredoka,sans-serif;color:var(--leaf)}
+.bar{height:10px;background:var(--card);border-radius:99px;overflow:hidden;margin-bottom:18px}
+.bar i{display:block;height:100%;background:var(--sun);transition:width .3s}
+.qq{font-size:clamp(22px,4vw,28px);display:flex;gap:10px;align-items:flex-start;margin-bottom:16px}
+.qq span{flex:1}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:14px 16px;font-size:19px;font-weight:500;cursor:pointer;min-height:56px}
+.opt:hover:not(:disabled){border-color:var(--leaf)}
+.opt:disabled{cursor:default}
+.opt.right{background:var(--good);border-color:var(--goodi);color:var(--goodi)}
+.opt.wrong{background:var(--bad);border-color:var(--badi);color:var(--badi)}
+.fb{border-radius:14px;padding:14px 16px;margin:16px 0 12px;font-size:18px}
+.fb.good{background:var(--good);color:var(--goodi)}
+.fb.bad{background:var(--bad);color:var(--badi)}
+.fb b{font-family:Fredoka,sans-serif;font-size:21px}
+.end{text-align:center}
+.big{font-family:Fredoka,sans-serif;font-size:64px;font-weight:600;color:var(--leaf);line-height:1}
+.miss{text-align:left;background:var(--card);border-radius:14px;padding:12px 16px;margin:8px 0}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+input[type=text],textarea{width:100%;font:18px/1.5 Nunito,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:12px 14px}
+.blank{display:inline-block;min-width:80px;border-bottom:3px solid var(--sun)}
+.hint{color:var(--soft);font-weight:700;margin-top:8px}
+</style>
+<section class="view panel" id="v-quiz" hidden>
+  <div id="qsetup">
+    <h2>Multiple-choice quiz</h2>
+    <p>Pick a topic and how many questions. Tap the speaker to hear a question read out loud.</p>
+    <h3>Topic</h3>
+    <div class="pick" id="ptopic"></div>
+    <h3>How many questions?</h3>
+    <div class="pick" id="pnum"><button class="chip" data-n="10" aria-pressed="true">10</button><button class="chip" data-n="20" aria-pressed="false">20</button><button class="chip" data-n="0" aria-pressed="false">All of them</button></div>
+    <button class="btn" id="qstart">Start quiz</button>
+  </div>
+  <div id="qbox"></div>
+</section>
+
+<section class="view panel" id="v-words" hidden>
+  <h2>Spell it</h2>
+  <p>Type the missing word. Small spelling mistakes are OK!</p>
+  <div id="wbox"></div>
+</section>
+
+<style>
+.wq{background:var(--card);border-radius:16px;padding:16px;margin:0 0 14px}
+.wq .qq{font-size:21px;margin-bottom:10px}
+.wq textarea{min-height:96px;resize:vertical}
+.wq .btns{justify-content:flex-start;margin-top:10px}
+.wq .fb{margin-bottom:0}
+.model{color:var(--ink);background:var(--bg);border-radius:10px;padding:10px 12px;margin-top:10px;font-size:17px}
+.done{color:var(--goodi);font-family:Fredoka,sans-serif;font-weight:600}
+</style>
+<section class="view panel" id="v-write" hidden>
+  <h2>Write it</h2>
+  <p>Write your answer in a full sentence, just like on the quiz. Then tap <strong>Check</strong>. A grown-up can read the answer key and count it as right.</p>
+  <p class="done" id="wcount"></p>
+  <div id="writebox"></div>
+</section>
+
+<style>
+.ord{background:var(--card);border-radius:16px;padding:16px;margin:0 0 14px}
+.slots{display:grid;gap:8px;margin:10px 0;min-height:52px;border:2px dashed var(--line);border-radius:12px;padding:8px}
+.slots div{background:var(--good);color:var(--goodi);border-radius:10px;padding:10px 12px;font-weight:700}
+.pool{display:flex;flex-wrap:wrap;gap:8px}
+.pool .chip.no{background:var(--bad);border-color:var(--badi);color:var(--badi)}
+.ord .msg{min-height:26px;font-weight:700;margin-top:8px}
+</style>
+<section class="view panel" id="v-order" hidden>
+  <h2>Put in order</h2>
+  <p>Tap the cards in the right order, from first to last.</p>
+  <div id="ordbox"></div>
+</section>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const TOP={needs:'What plants need',parts:'Parts of a plant',cycle:'Life cycle',energy:'Energy from the Sun',seeds:'How seeds travel',help:'Helping each other'};
+const SPK='<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+const canSpeak='speechSynthesis' in window;
+function say(t){if(!canSpeak)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.9;u.lang='en-US';speechSynthesis.speak(u)}catch(e){}}
+const spk=t=>canSpeak?`<button class="spk" data-say="${esc(t)}" aria-label="Read aloud">${SPK}</button>`:'';
+document.querySelectorAll('[data-read]').forEach(b=>{if(canSpeak)b.innerHTML=SPK;else b.remove()});
+let stars=0;const star=()=>{stars++;$('#stars').textContent=stars};
+
+/* ---------- Multiple choice: [topic, question, right answer, [wrong answers], why] ---------- */
+const MC=[
+['needs','Which of these does a plant NOT need?','Candy',['Water','Light','Air'],'Plants need light, water, air, nutrients and space. Candy is not one of them!'],
+['needs','Where do plants get their nutrients from?','The soil',['The clouds','The Moon','The wind'],'Nutrients come from the soil. The roots soak them up.'],
+['needs','What gas in the air do plants use to make food?','Carbon dioxide',['Smoke','Steam','Dust'],'Plants take in carbon dioxide from the air and use it to make their own food.'],
+['needs','Why do farmers plant crops in rows with space between them?','So each plant has room for its roots and gets enough light',['So the field looks pretty','So the plants stay cold','So the plants need less water'],'Space between rows lets roots spread out and lets every plant get enough light.'],
+['needs','What can happen if too many plants grow close together?','They may not get enough sunlight, water or nutrients',['They grow faster','They turn into trees','They stop needing water'],'Crowded plants have to share, so they may not get enough of what they need.'],
+['needs','Where do plants that grow outdoors get water?','From rain',['From sunlight','From rocks','From the wind'],'Outdoor plants get water from rain. Indoor plants need people to water them.'],
+['needs','Why don\'t garden plants grow in winter?','It is too cold',['There is too much space','There is too much light','It is too quiet'],'Plants need warmth. Winter is too cold for garden plants to grow.'],
+['needs','Which parts of a plant can take in air?','The leaves and the roots',['Only the flower','Only the seeds','No parts can'],'The leaves and roots of a plant can take in air.'],
+['needs','You have a plant on your windowsill inside your home. What must you do?','Water it',['Put it in the fridge','Cover it with a box','Paint its leaves'],'Indoor plants don\'t get rain, so people need to water them.'],
+['needs','Which list shows the five things plants need?','Light, water, air, nutrients, space',['Light, juice, toys, space, music','Water, sand, ice, wind, noise','Air, milk, rocks, dark, cold'],'Memory trick: Lazy Worms Always Need Space!'],
+['needs','Why do plants need light?','Sunlight gives them energy to make food',['Light keeps them cold','Light helps them sleep','Light makes them smell nice'],'Plants use the energy in sunlight to make their own food.'],
+
+['parts','Which part of a plant soaks up water and nutrients from the soil?','Roots',['Flower','Leaf','Fruit'],'The roots grow in the soil and soak up water and nutrients.'],
+['parts','Which part holds the plant in place so the wind does not blow it away?','Roots',['Flower','Leaf','Seed'],'Roots grip the soil and hold the plant in place.'],
+['parts','Which part carries water and nutrients from the roots to the rest of the plant?','Stem',['Flower','Leaf','Seed'],'The stem is like a straw. It carries water and nutrients up the plant.'],
+['parts','Which part holds the plant up?','Stem',['Roots','Flower','Seed'],'The stem holds the plant up tall.'],
+['parts','Which part makes food for the plant?','Leaf',['Roots','Stem','Flower'],'Leaves make food for the plant using energy from sunlight.'],
+['parts','Which part grows fruit and seeds?','Flower',['Roots','Stem','Leaf'],'Flowers grow fruit and seeds so new plants can grow.'],
+['parts','Where are seeds usually found?','Inside the fruit',['Inside the roots','Inside the stem','Inside the leaves'],'Seeds are usually inside the fruit.'],
+['parts','Which fruit has tiny seeds on the OUTSIDE?','Strawberry',['Orange','Apple','Peach'],'You can see tiny seeds on the outside of a strawberry.'],
+['parts','What gives leaves the energy to make food?','Sunlight',['Rocks','Wind','Snow'],'Sunlight gives leaves the energy to make food.'],
+['parts','Which part of the plant grows under the ground?','Roots',['Flower','Leaf','Stem'],'Roots grow down into the soil.'],
+['parts','Why does a plant need flowers?','To make fruit and seeds so new plants can grow',['To soak up water','To hold the plant up','To keep the plant warm'],'Flowers grow fruit and seeds, which make new plants.'],
+
+['cycle','What does a plant\'s life cycle start with?','A seed',['A flower','A fruit','A leaf'],'The life cycle starts with a seed.'],
+['cycle','What does a seed need to start growing?','Water',['Candy','Snow','Darkness only'],'When a seed gets water, a tiny plant pushes out of it.'],
+['cycle','A root grows down and a stem pushes up out of the soil. Now the plant is called a…','Sprout',['Seedling','Adult plant','Fruit'],'When the root grows down and the stem comes out of the soil, it is a sprout.'],
+['cycle','The stem grows taller and leaves appear. Now the plant is called a…','Seedling',['Sprout','Seed','Fruit'],'When leaves appear, the sprout becomes a seedling.'],
+['cycle','When can a plant grow flowers?','When it is an adult (mature) plant',['When it is a seed','When it is a sprout','Never'],'A plant must grow into an adult plant before it can grow flowers.'],
+['cycle','What does each flower turn into?','A fruit with seeds inside',['A root','A leaf','A rock'],'Each flower turns into a fruit that has seeds inside.'],
+['cycle','A fruit falls on the ground. What happens?','The fruit rots away, but the seeds can grow into new plants',['The seeds rot away too','It turns into a flower','It goes back up the tree'],'The fruit rots, but the seeds don\'t. The seeds get buried and the cycle starts over.'],
+['cycle','A seed from an orange will grow into…','An orange tree',['An apple tree','A rose bush','Any kind of tree'],'A seed always grows into the same kind of plant that made it.'],
+['cycle','Why do plants make so many seeds?','Because some seeds will not grow into adult plants',['Because seeds are pretty','Because animals need toys','Because plants are bored'],'Some seeds land on rocky ground or in dry places and can\'t grow.'],
+['cycle','Where would a seed have the HARDEST time growing?','On rocky ground',['In soft garden soil','In a sunny garden with rain','In a farm field with space'],'A seed on rocky ground cannot grow.'],
+['cycle','What comes right after the SEEDLING stage?','Adult plant',['Seed','Sprout','Rock'],'Seed → sprout → seedling → adult plant.'],
+['cycle','What comes right after the SEED stage?','Sprout',['Seedling','Adult plant','Flower'],'Seed → sprout → seedling → adult plant.'],
+['cycle','Why is it called a life CYCLE?','Because it goes around and starts over again with new seeds',['Because plants ride bicycles','Because it only happens once','Because it happens in winter'],'The adult plant makes seeds, and those seeds start the cycle again.'],
+
+['energy','Where do plants get their energy?','From the Sun',['From the Moon','From rocks','From the wind'],'Plants get energy from the Sun.'],
+['energy','What do plants make with the energy from sunlight?','Their own food',['Rocks','Rain','Snow'],'Plants use sunlight to make food for themselves.'],
+['energy','Can people get energy straight from sunlight, like plants do?','No, people get energy by eating food',['Yes, by standing in the sun','Yes, by wearing yellow','Yes, by drinking sunlight'],'People and animals cannot get energy from sunlight. We eat plants, or animals that ate plants.'],
+['energy','Where does a cow get its energy?','From eating grass',['From eating rocks','From sleeping','From the Moon'],'Cows get energy from eating plants like grass.'],
+['energy','Where did the energy in a hamburger first come from?','The Sun',['The grill','The fridge','The cow\'s house'],'Sun → grass → cow → hamburger. All the energy started as sunlight.'],
+['energy','Sunlight → grass → cow → ?','A person eating beef',['A rock','A cloud','A seed'],'Energy from the cow goes into a person who eats beef.'],
+['energy','A hawk eats snakes. Where did the hawk\'s energy START?','Sunlight',['The hawk\'s nest','Rain','Rocks'],'Sunlight → plants → small animal → snake → hawk.'],
+['energy','Snakes do not eat plants. What do they eat?','Small animals that eat plants',['Sunlight','Rocks','Soil'],'Snakes eat small animals, and those small animals ate plants.'],
+['energy','Which of these does NOT need to eat food to get energy?','A plant',['A cow','A person','A hawk'],'Plants make their own food using sunlight. Animals and people must eat.'],
+['energy','Which is the correct order for energy?','Sunlight → plants → small animal → snake → hawk',['Hawk → snake → sunlight → plants','Snake → sunlight → hawk → plants','Plants → hawk → sunlight → snake'],'Energy always starts with sunlight, then goes to plants, then to animals.'],
+
+['seeds','What are the three ways seeds travel that we learned?','Wind, water and animals',['Cars, trains and planes','Rocks, snow and ice','Sun, Moon and stars'],'Seeds travel by wind, water and animals.'],
+['seeds','Fluffy dandelion seeds travel by…','Wind',['Water','Squirrels','Rolling'],'Light, fluffy seeds are carried by the wind.'],
+['seeds','Maple seeds have wings and spin like helicopters. They travel by…','Wind',['Water','Animals','Bursting'],'The wings help maple seeds ride the wind.'],
+['seeds','A coconut floats across the ocean to a new beach. It travels by…','Water',['Wind','Animals','Feet'],'Coconuts float, so they travel by water.'],
+['seeds','A squirrel buries acorns and forgets where it put them. This is seed travel by…','Animals',['Wind','Water','Sunlight'],'The forgotten acorns can grow into new oak trees!'],
+['seeds','Prickly, sticky seeds called burrs travel by…','Sticking to animal fur',['Floating on water','Flying in the wind','Rolling downhill'],'Burrs cling to fur and get carried far away.'],
+['seeds','A bird eats berries and flies away. How does this help seeds travel?','The seeds come out in the bird\'s droppings in a new place',['The bird plants them with its feet','The bird throws them','It doesn\'t help at all'],'Animals leave the seeds in their droppings far from the parent plant.'],
+['seeds','Why is it good for seeds to travel away from the parent plant?','So the plants are not too crowded and get enough light, water and space',['So the parent plant can rest','So the seeds can see the world','So the seeds stay cold'],'Crowded plants must share sunlight, water, nutrients and space.'],
+['seeds','What does "seed dispersal" mean?','Seeds moving away from the parent plant',['Seeds being eaten','Seeds turning into flowers','Seeds staying in one spot'],'Seed dispersal is the movement of seeds away from the parent plant.'],
+['seeds','What is the "parent plant"?','The plant that made the seed',['The biggest tree in the forest','A plant that grows indoors','A grown-up who gardens'],'The parent plant is the plant that produced the seed.'],
+['seeds','A seed grows beside a river and can float. It probably travels by…','Water',['Wind','Burrs','Squirrels'],'Seeds that grow near water often float away on it.'],
+
+['help','What do animals breathe out that plants need?','Carbon dioxide',['Oxygen','Water','Soil'],'Animals breathe out carbon dioxide. Plants use it to make food.'],
+['help','What do plants put into the air that animals and people breathe in?','Oxygen',['Carbon dioxide','Smoke','Dust'],'Plants release oxygen. We need oxygen to breathe.'],
+['help','How does animal manure (poop) help plants?','It is a fertilizer that helps plants grow',['It keeps bugs away','It makes plants smell nice','It does not help'],'Manure is a fertilizer. It helps plants grow.'],
+['help','How do animals help seeds travel?','They eat fruit and leave the seeds in their manure in new places',['They mail the seeds','They paint the seeds','They hide seeds in their nests forever'],'Seeds come out in animal manure in different places.'],
+['help','Which of these is made from the cotton plant?','Clothes',['Glass','Metal spoons','Plastic bottles'],'Cotton is a plant used to make clothes.'],
+['help','Trees give us wood to make…','Paper, furniture and houses',['Glass windows','Metal cars','Rubber balls'],'Trees provide wood for paper, furniture and houses.'],
+['help','Many medicines come from…','Plants',['Rocks','Clouds','Sand'],'Many medicines are made from plants.'],
+['help','How do plants help animals?','They give animals food for energy',['They give animals fur','They build nests for animals','They teach animals to fly'],'Plants provide food that gives animals energy.'],
+['help','How can people help plants?','Water them and give them space to grow',['Keep them in a dark closet','Pull off all their leaves','Never water them'],'People water indoor plants and gardens, and give plants space and light.'],
+['help','Which of these is NOT something people get from plants?','Stones and rocks',['Oxygen to breathe','Wood for houses','Cotton for clothes'],'Plants give us food, oxygen, cotton, medicine and wood, but not rocks!'],
+['help','Plants use the carbon dioxide that animals breathe out to…','Make their own food',['Make rocks','Make rain','Make noise'],'Plants use carbon dioxide to make food, and give off oxygen.']
+];
+
+/* ---------- Quiz ---------- */
+let sel={topic:'all',n:10},Q={};
+$('#ptopic').innerHTML=[['all','All topics'],...Object.entries(TOP)].map(([k,v])=>`<button class="chip" data-t="${k}" aria-pressed="${k==='all'}">${v}</button>`).join('');
+$('#ptopic').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;sel.topic=b.dataset.t;$('#ptopic').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b))});
+$('#pnum').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;sel.n=+b.dataset.n;$('#pnum').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b))});
+$('#qstart').addEventListener('click',()=>startQuiz(sel.topic,sel.n));
+function startQuiz(t,n,list){
+  let pool=list||shuffle(MC.filter(q=>t==='all'||q[0]===t));
+  if(n)pool=pool.slice(0,n);
+  Q={list:pool,i:0,ok:0,miss:[],done:false};
+  $('#qsetup').hidden=true;
+  if(location.hash!=='#quiz')location.hash='#quiz';
+  showQ();toTop();
+}
+function showQ(){
+  const q=Q.list[Q.i],opts=shuffle([q[2],...q[3]]);Q.done=false;
+  $('#qbox').innerHTML=`<div class="prog"><span>Question ${Q.i+1} of ${Q.list.length}</span><span class="tag">${TOP[q[0]]}</span></div><div class="bar"><i style="width:${Q.i/Q.list.length*100}%"></i></div><h3 class="qq"><span>${esc(q[1])}</span>${spk(q[1]+' '+opts.join('. '))}</h3><div class="opts">${opts.map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div><div id="qfb"></div>`;
+}
+$('#qbox').addEventListener('click',e=>{
+  const b=e.target.closest('.opt');
+  if(b&&!Q.done){
+    const q=Q.list[Q.i],ok=b.dataset.o===q[2];Q.done=true;
+    $('#qbox').querySelectorAll('.opt').forEach(o=>{o.disabled=true;if(o.dataset.o===q[2])o.classList.add('right')});
+    if(ok){Q.ok++;star()}else{b.classList.add('wrong');Q.miss.push(q)}
+    const last=Q.i===Q.list.length-1;
+    $('#qfb').innerHTML=`<div class="fb ${ok?'good':'bad'}"><b>${ok?'Yes! Great job!':'Not quite.'}</b><br>${ok?'':'The answer is: <strong>'+esc(q[2])+'</strong>.<br>'}${esc(q[4])}</div><button class="btn" id="qnext">${last?'See my score':'Next question'}</button>`;
+    $('#qnext').focus({preventScroll:true});
+  }
+  if(e.target.closest('#qnext')){Q.i++;Q.i<Q.list.length?showQ():showEnd()}
+  if(e.target.closest('#qagain'))startQuiz(null,0,shuffle(Q.miss));
+  if(e.target.closest('#qnew')){$('#qbox').innerHTML='';$('#qsetup').hidden=false}
+});
+function showEnd(){
+  const n=Q.list.length,p=Math.round(Q.ok/n*100);
+  const msg=p===100?'Perfect score! You are a plant expert!':p>=80?'Awesome work! You really know your plants.':p>=60?'Good job! Practise the ones you missed.':'Keep going! Read the lessons again, then try your mistakes.';
+  $('#qbox').innerHTML=`<div class="end"><div class="big">${Q.ok} / ${n}</div><h3 style="margin-top:10px">${msg}</h3></div>${Q.miss.length?'<h3 style="margin-top:20px">Let\'s review the ones you missed</h3>'+Q.miss.map(q=>`<div class="miss"><strong>${esc(q[1])}</strong><br>Answer: ${esc(q[2])}</div>`).join(''):''}<div class="btns">${Q.miss.length?'<button class="btn" id="qagain">Practise my mistakes</button>':''}<button class="btn ghost" id="qnew">New quiz</button></div>`;
+  toTop();
+}
+document.addEventListener('click',e=>{
+  const p=e.target.closest('[data-practice]');if(p)startQuiz(p.dataset.practice,0);
+  const s=e.target.closest('[data-say]');if(s)say(s.dataset.say);
+  const r=e.target.closest('[data-read]');if(r)say(document.querySelector('#'+r.dataset.read+' .body').innerText);
+});
+
+/* ---------- Spell it: [sentence, accepted answers, shown answer] ---------- */
+const WD=[
+['The ___ hold the plant in the ground and soak up water.',['roots','root'],'roots'],
+['The ___ carries water from the roots to the leaves.',['stem'],'stem'],
+['The ___ makes food for the plant.',['leaf','leaves'],'leaf'],
+['The ___ grows fruit and seeds.',['flower','flowers'],'flower'],
+['Plants get their energy from the ___.',['sun','sunlight'],'Sun'],
+['A root grows down and a stem pokes out of the soil. The plant is now a ___.',['sprout'],'sprout'],
+['The stem grows taller and leaves appear. The plant is now a ___.',['seedling'],'seedling'],
+['Animals breathe out carbon ___, which plants need.',['dioxide'],'dioxide'],
+['Plants give off ___, which people breathe in.',['oxygen'],'oxygen'],
+['Fluffy dandelion seeds are carried by the ___.',['wind'],'wind'],
+['A coconut floats across the ocean. It travels by ___.',['water'],'water'],
+['A squirrel buries acorns. Seeds can travel by ___.',['animals','animal'],'animals'],
+['Animal manure is a ___ that helps plants grow.',['fertilizer','fertiliser'],'fertilizer'],
+['Plants get nutrients from the ___.',['soil','dirt'],'soil'],
+['Clothes can be made from a plant called ___.',['cotton'],'cotton'],
+['Seeds are usually found inside the ___.',['fruit'],'fruit'],
+['Roots need ___ to spread out, so plants should not be too crowded.',['space','room'],'space'],
+['Trees give us ___ to build houses and make paper.',['wood'],'wood']
+];
+function lev(a,b){const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]}
+const norm=s=>s.toLowerCase().replace(/[^a-z ]/g,' ').replace(/\s+/g,' ').trim();
+function near(inp,ans){const n=norm(inp);if(!n)return false;const c=[n,...n.split(' ')];return ans.some(a=>{const tol=a.length<=4?0:a.length<=7?1:2;return c.some(x=>x===a||lev(x,a)<=tol)})}
+let W={};
+function startWords(){W={list:shuffle(WD),i:0,ok:0,done:false};showW()}
+function showW(){
+  const w=W.list[W.i];W.done=false;
+  $('#wbox').innerHTML=`<div class="prog"><span>Word ${W.i+1} of ${W.list.length}</span></div><div class="bar"><i style="width:${W.i/W.list.length*100}%"></i></div><h3 class="qq"><span>${esc(w[0]).replace('___','<span class="blank"></span>')}</span>${spk(w[0].replace('___','blank'))}</h3><form id="wform"><input type="text" id="win" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer" placeholder="Type the word"><div class="btns" style="justify-content:flex-start"><button class="btn" type="submit">Check</button><button class="btn ghost" type="button" id="whint">Hint</button></div></form><div class="hint" id="wh"></div><div id="wfb"></div>`;
+}
+$('#wbox').addEventListener('submit',e=>{
+  e.preventDefault();if(W.done)return;const w=W.list[W.i],v=$('#win').value;if(!v.trim())return;
+  W.done=true;const ok=near(v,w[1]);if(ok){W.ok++;star()}
+  $('#win').disabled=true;
+  const last=W.i===W.list.length-1;
+  $('#wfb').innerHTML=`<div class="fb ${ok?'good':'bad'}"><b>${ok?'Correct!':'Almost!'}</b><br>The word is <strong>${esc(w[2])}</strong>.</div><button class="btn" id="wnext">${last?'See my score':'Next word'}</button>`;
+  $('#wnext').focus({preventScroll:true});
+});
+$('#wbox').addEventListener('click',e=>{
+  if(e.target.closest('#whint')){const a=W.list[W.i][2];$('#wh').textContent=`It starts with "${a[0].toUpperCase()}" and has ${a.length} letters.`}
+  if(e.target.closest('#wnext')){W.i++;if(W.i<W.list.length)showW();else{$('#wbox').innerHTML=`<div class="end"><div class="big">${W.ok} / ${W.list.length}</div><h3 style="margin-top:10px">${W.ok===W.list.length?'Perfect spelling!':'Nice work! Try again to beat your score.'}</h3><div class="btns"><button class="btn" id="wre">Play again</button></div></div>`}}
+  if(e.target.closest('#wre'))startWords();
+});
+startWords();
+
+/* ---------- Write it: q, keyword groups, labels, how many needed, ordered?, model answer ---------- */
+const WR=[
+{q:'Name four things a plant needs to live and grow.',g:[['light','sun'],['water','rain'],['air','carbon','co2'],['soil','nutrient','dirt','ground'],['space','room'],['warm','heat']],l:['light','water','air','nutrients from soil','space','warmth'],n:4,a:'Plants need light, water, air (carbon dioxide), nutrients from the soil, and space. They also need warmth.'},
+{q:'What are two jobs of the roots?',g:[['water','nutrient','soak','drink','food'],['hold','place','anchor','steady','blow','fall']],l:['soak up water and nutrients','hold the plant in place'],n:2,a:'Roots soak up water and nutrients from the soil. They also hold the plant in place so the wind does not blow it away.'},
+{q:'What are two jobs of the stem?',g:[['carr','move','bring','take','transport','water','nutrient'],['hold','support','up','stand']],l:['carries water and nutrients','holds the plant up'],n:2,a:'The stem carries water and nutrients from the roots to the rest of the plant. It also holds the plant up.'},
+{q:'What does a leaf do? What does it need to do its job?',g:[['food','make'],['sun','light','energy']],l:['makes food','uses sunlight'],n:2,a:'A leaf makes food for the plant. Sunlight gives the leaf energy to make the food.'},
+{q:'What is the job of the flower?',g:[['seed','fruit','new plant']],l:['grows fruit and seeds'],n:1,a:'The flower grows fruit and seeds so that new plants can grow.'},
+{q:'Write the stages of a plant\'s life cycle in order.',g:[['seeds?\\b'],['sprout'],['seedling'],['adult','mature','grown','big plant']],l:['seed','sprout','seedling','adult plant'],n:4,o:true,a:'Seed → sprout → seedling → adult plant with flowers. The flowers make fruit with seeds, and the cycle starts over.'},
+{q:'How do plants get energy?',g:[['sun','light'],['food','make']],l:['from the Sun','they make their own food'],n:2,a:'Plants get energy from the Sun. They use the energy in sunlight to make food for themselves.'},
+{q:'People cannot get energy from sunlight. So how do people get energy?',g:[['eat','food'],['plant','fruit','vegetable','meat','animal','cow','beef']],l:['by eating','plants or animals'],n:2,a:'People get energy by eating plants, and by eating animals that ate plants.'},
+{q:'Explain how energy from the Sun gets into a person who eats a hamburger.',g:[['sun','light'],['grass','plant'],['cow','animal'],['eat','person','people','me','we','us']],l:['sunlight','grass','cow','person eats it'],n:3,a:'Energy from the Sun goes into the grass. The cow eats the grass. The person eats beef from the cow, so the energy goes into the person.'},
+{q:'What are the three ways seeds travel? Give an example of one.',g:[['wind','air','blow'],['water','float','river','ocean','sea'],['animal','bird','squirrel','fur','dog']],l:['wind','water','animals'],n:3,a:'Seeds travel by wind (dandelion), water (coconut) and animals (squirrels bury acorns, burrs stick to fur).'},
+{q:'Why is it good for seeds to travel away from the parent plant?',g:[['crowd','space','room','compet','enough','share','far']],l:['so plants are not crowded'],n:1,a:'So the new plants are not too crowded. Then each plant can get enough sunlight, water, nutrients and space.'},
+{q:'Why does one plant make so many seeds?',g:[['rock','dry','not grow','might not','won','wont','some','die']],l:['some seeds will not grow'],n:1,a:'Because some seeds will not grow into adult plants. They might land on rocky ground or in a dry place.'},
+{q:'How do plants and animals help each other? Give two examples.',g:[['ox[iy]'],['carbon','co2'],['food','eat','energy'],['manure','poop','fertili','dropping'],['seed']],l:['oxygen','carbon dioxide','food','manure / fertilizer','spreading seeds'],n:2,a:'Plants give animals food and oxygen. Animals breathe out carbon dioxide for plants, their manure is fertilizer, and they spread seeds.'},
+{q:'Name three things people get from plants.',g:[['food','eat','fruit','vegetable','energy'],['ox[iy]','air','breath'],['cloth','cotton','shirt'],['medicin'],['wood','paper','house','furniture','table','chair']],l:['food','oxygen','cotton clothes','medicine','wood'],n:3,a:'Food, oxygen to breathe, cotton for clothes, medicines, and wood for paper, furniture and houses.'},
+{q:'How can people help plants?',g:[['water'],['plant','seed','garden'],['space','room','sun','light','soil','fertili','care']],l:['water them','plant them','give space and light'],n:1,a:'People can water plants (especially indoor plants), plant seeds in gardens, and give plants enough space and sunlight.'}
+];
+let wDone=0;
+$('#writebox').innerHTML=WR.map((w,i)=>`<div class="wq" id="wr${i}"><h3 class="qq"><span>${i+1}. ${esc(w.q)}</span>${spk(w.q)}</h3><textarea aria-label="Your answer" placeholder="Write your answer here"></textarea><div class="btns"><button class="btn" data-chk="${i}">Check</button><button class="btn ghost" data-key="${i}">Show answer</button></div><div class="out"></div></div>`).join('');
+const wcount=()=>{$('#wcount').textContent=wDone?`${wDone} of ${WR.length} answered well`:''};
+function grade(txt,w){
+  const t=' '+txt.toLowerCase()+' ';
+  const pos=w.g.map(g=>t.search(new RegExp('\\b('+g.join('|')+')','i')));
+  const got=w.l.filter((_,i)=>pos[i]>=0),miss=w.l.filter((_,i)=>pos[i]<0);
+  let ok=got.length>=w.n;
+  if(ok&&w.o)ok=pos.every((p,i)=>i===0||p>pos[i-1]);
+  return {ok,got,miss};
+}
+$('#writebox').addEventListener('click',e=>{
+  const c=e.target.closest('[data-chk]'),k=e.target.closest('[data-key]'),ov=e.target.closest('[data-ok]');
+  if(c){
+    const i=+c.dataset.chk,w=WR[i],box=$('#wr'+i),v=box.querySelector('textarea').value;
+    if(!v.trim()){box.querySelector('.out').innerHTML='<div class="fb bad">Write an answer first!</div>';return}
+    const r=grade(v,w);
+    if(r.ok&&!box.dataset.ok){box.dataset.ok=1;wDone++;star();wcount()}
+    box.querySelector('.out').innerHTML=r.ok
+      ?`<div class="fb good"><b>Great answer!</b><br>You remembered: ${esc(r.got.join(', '))}.</div><div class="model"><strong>Answer key:</strong> ${esc(w.a)}</div>`
+      :`<div class="fb bad"><b>Good try!</b><br>${w.o&&r.got.length>=w.n?'Check the order of the stages.':r.got.length?'You remembered: '+esc(r.got.join(', '))+'. You could also add: '+esc(r.miss.join(', '))+'.':'Try to include: '+esc(r.miss.join(', '))+'.'}</div><div class="model"><strong>Answer key:</strong> ${esc(w.a)}</div>${box.dataset.ok?'':`<div class="btns"><button class="btn ghost" data-ok="${i}">A grown-up says it's right</button></div>`}`;
+  }
+  if(k){const i=+k.dataset.key;$('#wr'+i).querySelector('.out').innerHTML=`<div class="model"><strong>Answer key:</strong> ${esc(WR[i].a)}</div>`}
+  if(ov){const i=+ov.dataset.ok,box=$('#wr'+i);if(!box.dataset.ok){box.dataset.ok=1;wDone++;star();wcount()}ov.parentElement.outerHTML='<div class="fb good"><b>Counted as right!</b></div>'}
+});
+
+/* ---------- Put in order ---------- */
+const ORD=[
+['Life cycle of a plant',['Seed','Sprout','Seedling','Adult plant with flowers','Flower makes fruit with new seeds']],
+['Energy for a person who eats beef',['Sunlight','Grass','Cow','Person']],
+['Energy for a hawk',['Sunlight','Plants','Small animal','Snake','Hawk']],
+['How a bird helps a seed travel',['Plant grows fruit with seeds','Bird eats the fruit','Bird flies to a new place','Seeds come out in its droppings','A new plant grows']],
+['Parts of a plant, from the bottom up',['Roots','Stem','Leaf','Flower']]
+];
+const OS=ORD.map(()=>0);
+function drawOrd(k){
+  const [t,s]=ORD[k],n=OS[k];
+  const left=shuffle(s.slice(n));
+  document.getElementById('o'+k).innerHTML=`<h3>${esc(t)}</h3><div class="slots">${s.slice(0,n).map((x,i)=>`<div>${i+1}. ${esc(x)}</div>`).join('')}</div><div class="pool">${left.map(x=>`<button class="chip" data-k="${k}" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div><div class="msg">${n===s.length?'<span class="done">You got it! Great job!</span>':''}</div><button class="btn ghost" data-reset="${k}" style="margin-top:6px">Start over</button>`;
+}
+$('#ordbox').innerHTML=ORD.map((_,k)=>`<div class="ord" id="o${k}"></div>`).join('');
+ORD.forEach((_,k)=>drawOrd(k));
+$('#ordbox').addEventListener('click',e=>{
+  const r=e.target.closest('[data-reset]');if(r){OS[+r.dataset.reset]=0;drawOrd(+r.dataset.reset);return}
+  const b=e.target.closest('.chip');if(!b)return;
+  const k=+b.dataset.k,s=ORD[k][1];
+  if(b.dataset.v===s[OS[k]]){OS[k]++;if(OS[k]===s.length)star();drawOrd(k)}
+  else{b.classList.add('no');document.querySelector('#o'+k+' .msg').textContent='Not that one yet. What comes next?';setTimeout(()=>b.classList.remove('no'),700)}
+});
+
+/* ---------- Routing ---------- */
+const VIEWS=['learn','quiz','words','write','order'];
+function toTop(){const n=document.querySelector('nav');if(window.scrollY>n.offsetTop)window.scrollTo({top:n.offsetTop})}
+let first=true;
+function route(){
+  let v=location.hash.slice(1);if(!VIEWS.includes(v))v='learn';
+  VIEWS.forEach(x=>{document.getElementById('v-'+x).hidden=x!==v});
+  document.querySelectorAll('.tab').forEach(t=>{if(t.getAttribute('href')==='#'+v)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')});
+  if(!first&&location.hash)document.querySelector('nav').scrollIntoView();
+  first=false;
+}
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
